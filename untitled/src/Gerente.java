@@ -1,4 +1,11 @@
-package PACKAGE_NAME;
-
-public class Gerente {
+public class Gerente extends Funcionario{
+    private final Double Bonusporequipe;
+    public Gerente(String nome, Double SalarioBase, Double Bonusporequipe) {
+        super(nome, SalarioBase);
+        this.Bonusporequipe = Bonusporequipe;
+    }
+    @Override
+    public Double CalcularRemuneracao() {
+        return SalarioBase + Bonusporequipe;
+    }
 }
