@@ -12,4 +12,10 @@ abstract class Funcionario {
     public String getNome() {
         return Nome;
     }
+
+    @Override
+    public String toString() {
+        return String.format("%s{Nome='%s', Remuneracao=R$ %.2f}",
+                getClass().getSimpleName(), Nome, CalcularRemuneracao());
+    }
 }
