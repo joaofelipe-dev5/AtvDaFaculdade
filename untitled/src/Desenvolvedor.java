@@ -1,4 +1,6 @@
-package PACKAGE_NAME;
+public class Desenvolvedor extends Funcionario{
+    private final int HorasExtras;
+    private final double ValorHoraExtra;
 
     public Desenvolvedor(String nome, Double SalarioBase,int HorasExtras, double ValorHoraExtra) {
         super(nome, SalarioBase);
