@@ -1,4 +1,15 @@
-package PACKAGE_NAME;
-
-public class Funcionario {
+abstract class Funcionario {
+    protected final Double SalarioBase;
+    protected final String Nome;
+    public Funcionario(String nome, Double SalarioBase){
+        this.Nome = nome;
+        this.SalarioBase = SalarioBase;
+    }
+    public abstract Double CalcularRemuneracao();
+    public Double getSalarioBase() {
+        return SalarioBase;
+    }
+    public String getNome() {
+        return Nome;
+    }
 }
