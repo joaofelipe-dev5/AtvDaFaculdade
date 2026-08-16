@@ -1,15 +1,29 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        List<Funcionario> funcionarios = List.of(
-                new Funcionario("Ana", 4500.00, "Financeiro"),
-                new Funcionario("Carlos", 6200.00, "TI"),
-                new Funcionario("Beatriz", 5100.00, "RH"),
-                new Funcionario("Daniel", 5100.00, "TI"),
-                new Funcionario("Eduarda", 3900.00, "Financeiro")
-        );
+        Scanner scanner = new Scanner(System.in);
+        List<Funcionario> funcionarios = new ArrayList<>();
+
+        System.out.print("Quantos funcionarios deseja cadastrar? ");
+        int quantidade = Integer.parseInt(scanner.nextLine());
+
+        for (int i = 1; i <= quantidade; i++) {
+            System.out.println("\nFuncionario " + i + ":");
+
+            System.out.print("Nome: ");
+            String nome = scanner.nextLine();
+
+            System.out.print("Salario: ");
+            double salario = Double.parseDouble(scanner.nextLine().replace(",", "."));
+
+            System.out.print("Setor: ");
+            String setor = scanner.nextLine();
+
+            funcionarios.add(new Funcionario(nome, salario, setor));
+        }
 
         exibir("Nome (ordenação natural)", funcionarios, null);
         exibir("Salário crescente", funcionarios,
@@ -18,6 +32,8 @@ public class Main {
                 ComparadoresFuncionario.POR_SALARIO_DECRESCENTE);
         exibir("Setor (e nome em caso de empate)", funcionarios,
                 ComparadoresFuncionario.POR_SETOR);
+
+        scanner.close();
     }
 
     private static void exibir(String titulo, List<Funcionario> origem,
