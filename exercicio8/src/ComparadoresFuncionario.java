@@ -4,6 +4,7 @@ public final class ComparadoresFuncionario {
     private ComparadoresFuncionario() {
     }
 
+    // Comparators são estratégias externas: criam critérios sem mudar Funcionario.
     public static final Comparator<Funcionario> POR_SALARIO_CRESCENTE =
             Comparator.comparingDouble(Funcionario::getSalario);
 

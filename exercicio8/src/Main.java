@@ -25,7 +25,9 @@ public class Main {
             funcionarios.add(new Funcionario(nome, salario, setor));
         }
 
+        // null faz List.sort usar Comparable: a ordem natural por nome.
         exibir("Nome (ordenação natural)", funcionarios, null);
+        // Os próximos usos demonstram cada Comparator alternativo.
         exibir("Salário crescente", funcionarios,
                 ComparadoresFuncionario.POR_SALARIO_CRESCENTE);
         exibir("Salário decrescente", funcionarios,

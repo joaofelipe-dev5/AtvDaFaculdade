@@ -1,3 +1,4 @@
+/** Comparable define a ordenação natural escolhida: nome do funcionário. */
 public class Funcionario implements Comparable<Funcionario> {
     private final String nome;
     private final double salario;
@@ -22,6 +23,7 @@ public class Funcionario implements Comparable<Funcionario> {
     }
 
     @Override
+    // Usado por List.sort(null), como demonstrado em Main.
     public int compareTo(Funcionario outro) {
         return nome.compareToIgnoreCase(outro.nome);
     }
