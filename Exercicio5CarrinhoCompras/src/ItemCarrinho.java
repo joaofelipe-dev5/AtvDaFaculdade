@@ -1,4 +1,5 @@
 /** Item imutável que associa um produto à quantidade desejada. */
+/** Item imutável que liga um Produto a uma quantidade de compra. */
 public final class ItemCarrinho {
     // Associação: o item mantém uma referência para o produto.
     private final Produto produto;

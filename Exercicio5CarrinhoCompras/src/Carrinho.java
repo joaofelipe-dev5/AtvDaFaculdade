@@ -1,6 +1,12 @@
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Carrinho e ItemCarrinho têm composição: o Carrinho cria e controla seus
+ * itens. Agregação seria uma relação mais fraca, como uma Loja que agrupa
+ * carrinhos sem determinar sua existência. Associação é a ligação do item ao
+ * produto, que pode existir de modo independente.
+ */
 public class Carrinho {
     // Regras de desconto e frete da compra.
     private static final double VALOR_MINIMO_DESCONTO = 200.00;
@@ -29,7 +35,7 @@ public class Carrinho {
         return List.copyOf(itens);
     }
 
-    // Soma o valor de cada item presente no carrinho.
+    // Cálculo solicitado: subtotal é a soma do total de cada item.
     public double calcularSubtotal() {
         double subtotal = 0;
         for (ItemCarrinho item : itens) {
