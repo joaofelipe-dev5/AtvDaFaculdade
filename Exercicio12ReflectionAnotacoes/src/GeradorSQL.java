@@ -2,6 +2,10 @@ import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Lê @Tabela na classe e @Coluna nos campos via Reflection. Campos sem @Coluna
+ * são ignorados, e os demais formam dinamicamente o comando INSERT.
+ */
 public class GeradorSQL {
     public static String gerarInsert(Object objeto) throws IllegalAccessException {
         Class<?> classe = objeto.getClass();
@@ -53,4 +57,9 @@ public class GeradorSQL {
 
         throw new IllegalArgumentException("Tipo nao suportado: " + valor.getClass());
     }
+
+    /* Segurança: a String gerada serve somente à demonstração. Em um sistema
+       real, não se deve executar SQL concatenado, pois dados maliciosos podem
+       provocar SQL Injection. A evolução é gerar placeholders (?, ?, ...) e
+       passar os valores com PreparedStatement (setString, setInt etc.). */
 }
