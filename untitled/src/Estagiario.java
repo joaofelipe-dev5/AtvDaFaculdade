@@ -5,6 +5,7 @@ public class Estagiario extends Funcionario{
         this.Vale = Vale;
     }
     @Override
+    // Sobrescrita: salário-base mais o vale.
     public Double CalcularRemuneracao() {
         return Vale + SalarioBase;
     }

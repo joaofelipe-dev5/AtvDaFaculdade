@@ -5,6 +5,7 @@ public class Gerente extends Funcionario{
         this.Bonusporequipe = Bonusporequipe;
     }
     @Override
+    // Sobrescrita: salário-base mais bônus por equipe.
     public Double CalcularRemuneracao() {
         return SalarioBase + Bonusporequipe;
     }

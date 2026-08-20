@@ -13,7 +13,20 @@ public class Main {
                 new Estagiario("Emanuel", 67.00, 1089),
                 new Desenvolvedor("Ricardo", 500.00, 8, 40));
 
-        System.out.println(folha);
+        System.out.println("Folha de pagamento:");
+        double totalFolha = 0;
+        for (Funcionario funcionario : folha) {
+            /* Polimorfismo: a mesma chamada executa a regra correta conforme o
+               objeto seja Gerente, Estagiario ou Desenvolvedor. */
+            double remuneracao = funcionario.CalcularRemuneracao();
+            totalFolha += remuneracao;
+            System.out.printf("%s: R$ %.2f%n", funcionario.getNome(), remuneracao);
+        }
+        System.out.printf("Total da folha: R$ %.2f%n", totalFolha);
 
     }
+
+    /* Main depende apenas de Funcionario, não dos tipos concretos. Uma nova
+       subclasse só sobrescreve CalcularRemuneracao; não exige if/else nem
+       mudança no processamento da folha, reduzindo o acoplamento. */
 }

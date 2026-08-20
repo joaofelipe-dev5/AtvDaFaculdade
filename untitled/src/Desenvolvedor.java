@@ -9,6 +9,7 @@ public class Desenvolvedor extends Funcionario{
     }
 
     @Override
+    // Sobrescrita: salário-base mais horas extras.
     public Double CalcularRemuneracao() {
         return SalarioBase + (HorasExtras * ValorHoraExtra);
     }

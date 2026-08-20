@@ -1,3 +1,4 @@
+/** Classe base abstrata: toda subclasse deve definir sua remuneração. */
 abstract class Funcionario {
     protected final Double SalarioBase;
     protected final String Nome;
@@ -5,6 +6,7 @@ abstract class Funcionario {
         this.Nome = nome;
         this.SalarioBase = SalarioBase;
     }
+    /** Método polimórfico, sobrescrito por cada tipo de funcionário. */
     public abstract Double CalcularRemuneracao();
     public Double getSalarioBase() {
         return SalarioBase;
